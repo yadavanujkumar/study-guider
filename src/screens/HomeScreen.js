@@ -1,20 +1,17 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, Button } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { handleUserQuery } from '../utils/qaHandler';
 import AnswerCard from '../components/AnswerCard';
 import { useAppStore } from '../stores/useAppStore';
-import { useNavigation } from '@react-navigation/native';
 
 export default function HomeScreen() {
+  const navigation = useNavigation();
   const [input, setInput] = useState('');
   const [answer, setAnswer] = useState(null);
   const [source, setSource] = useState(null);
   const addQuery = useAppStore(state => state.addQuery);
-    const navigation = useNavigation();
-// add a button somewhere, e.g. below title:
-<TouchableOpacity onPress={() => navigation.navigate('Notes')} style={{ marginBottom: 12 }}>
-  <Text style={{ color: '#2563eb' }}>View Notes</Text>
-</TouchableOpacity>
+
   const onSubmit = async () => {
     if (!input.trim()) return;
     addQuery(input.trim());
@@ -27,6 +24,9 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Study Guider</Text>
+      <View style={{ flexDirection: 'row', marginBottom: 12, justifyContent: 'space-between' }}>
+        <Button title="View Notes" onPress={() => navigation.navigate('Notes')} />
+      </View>
       <TextInput
         placeholder="Ask anything about software development..."
         value={input}
